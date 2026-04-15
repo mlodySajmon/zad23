@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadania JS</title>
+</head>
+<body>
+
+<h2>1. x = a / b</h2>
+<input id="a1" placeholder="a">
+<input id="b1" placeholder="b">
+<button onclick="zad1()">Oblicz</button>
+<p id="wynik1"></p>
+
+<h2>2. x = a/b + c/d</h2>
+<input id="a2" placeholder="a">
+<input id="b2" placeholder="b">
+<input id="c2" placeholder="c">
+<input id="d2" placeholder="d">
+<button onclick="zad2()">Oblicz</button>
+<p id="wynik2"></p>
+
+<h2>3. x = (a+6)/(b-4)</h2>
+<input id="a3" placeholder="a">
+<input id="b3" placeholder="b">
+<button onclick="zad3()">Oblicz</button>
+<p id="wynik3"></p>
+
+<h2>4. Parzystość liczby</h2>
+<input id="n4" placeholder="liczba">
+<button onclick="zad4()">Sprawdź</button>
+<p id="wynik4"></p>
+
+<h2>5. Podzielność</h2>
+<input id="x5" placeholder="pierwsza liczba">
+<input id="y5" placeholder="druga liczba">
+<button onclick="zad5()">Sprawdź</button>
+<p id="wynik5"></p>
+
+<h2>6. Typ liczby</h2>
+<input id="n6" placeholder="liczba">
+<button onclick="zad6()">Sprawdź</button>
+<p id="wynik6"></p>
+
+<h2>7. Największa z trzech</h2>
+<input id="p7" placeholder="a">
+<input id="q7" placeholder="b">
+<input id="r7" placeholder="c">
+<button onclick="zad7()">Sprawdź</button>
+<p id="wynik7"></p>
+
+<h2>8. Sortowanie rosnące</h2>
+<input id="p8" placeholder="a">
+<input id="q8" placeholder="b">
+<input id="r8" placeholder="c">
+<button onclick="zad8()">Sortuj</button>
+<p id="wynik8"></p>
+
+<script>
+function zad1() {
+    let a = parseFloat(document.getElementById("a1").value);
+    let b = parseFloat(document.getElementById("b1").value);
+
+    if (b !== 0) {
+        document.getElementById("wynik1").innerText = "x = " + (a / b);
+    } else {
+        document.getElementById("wynik1").innerText = "Nie można dzielić przez 0!";
+    }
+}
+
+function zad2() {
+    let a = parseFloat(document.getElementById("a2").value);
+    let b = parseFloat(document.getElementById("b2").value);
+    let c = parseFloat(document.getElementById("c2").value);
+    let d = parseFloat(document.getElementById("d2").value);
+
+    if (b !== 0 && d !== 0) {
+        document.getElementById("wynik2").innerText = "x = " + (a / b + c / d);
+    } else {
+        document.getElementById("wynik2").innerText = "Nie można dzielić przez 0!";
+    }
+}
+
+function zad3() {
+    let a = parseFloat(document.getElementById("a3").value);
+    let b = parseFloat(document.getElementById("b3").value);
+
+    if ((b - 4) !== 0) {
+        document.getElementById("wynik3").innerText = "x = " + ((a + 6) / (b - 4));
+    } else {
+        document.getElementById("wynik3").innerText = "Nie można dzielić przez 0!";
+    }
+}
+
+function zad4() {
+    let n = parseInt(document.getElementById("n4").value);
+
+    if (n % 2 === 0) {
+        document.getElementById("wynik4").innerText = "Liczba parzysta";
+    } else {
+        document.getElementById("wynik4").innerText = "Liczba nieparzysta";
+    }
+}
+
+function zad5() {
+    let x = parseInt(document.getElementById("x5").value);
+    let y = parseInt(document.getElementById("y5").value);
+
+    if (y === 0) {
+        document.getElementById("wynik5").innerText = "Nie można dzielić przez 0!";
+    } else if (x % y === 0) {
+        document.getElementById("wynik5").innerText = "Liczba jest podzielna";
+    } else {
+        document.getElementById("wynik5").innerText = "Liczba nie jest podzielna";
+    }
+}
+
+function zad6() {
+    let n = parseFloat(document.getElementById("n6").value);
+
+    if (n > 0) {
+        document.getElementById("wynik6").innerText = "Liczba dodatnia";
+    } else if (n < 0) {
+        document.getElementById("wynik6").innerText = "Liczba ujemna";
+    } else {
+        document.getElementById("wynik6").innerText = "Liczba równa 0";
+    }
+}
+
+function zad7() {
+    let p = parseFloat(document.getElementById("p7").value);
+    let q = parseFloat(document.getElementById("q7").value);
+    let r = parseFloat(document.getElementById("r7").value);
+
+    let max = Math.max(p, q, r);
+    document.getElementById("wynik7").innerText = "Największa: " + max;
+}
+
+function zad8() {
+    let p = parseFloat(document.getElementById("p8").value);
+    let q = parseFloat(document.getElementById("q8").value);
+    let r = parseFloat(document.getElementById("r8").value);
+
+    let arr = [p, q, r];
+    arr.sort((a, b) => a - b);
+
+    document.getElementById("wynik8").innerText = "Rosnąco: " + arr.join(", ");
+}
+</script>
+
+</body>
+</html>
